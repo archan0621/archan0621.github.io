@@ -57,7 +57,7 @@ figcaption {color:#c3c6cc;font-size:14px;line-height:1.48;margin-top:15px;min-he
 .row {display:flex;gap:22px;align-items:center}
 .rows>:first-child,.rows>:first-child summary {padding-top:2px}
 .rows>:last-child {padding-bottom:0}
-.index {align-self:flex-start;color:var(--accent);margin-top:6px}
+.index {flex:none;white-space:nowrap;align-self:flex-start;color:var(--accent);margin-top:6px}
 .name,.summary,.meta {display:block}
 .summary,.note {margin-top:8px;color:var(--muted);font-size:16px;line-height:1.55;letter-spacing:-.006em;text-wrap:pretty}
 .arrow {margin-left:auto;flex:none;font-size:23px;line-height:1;width:24px;text-align:center}
@@ -69,7 +69,7 @@ details[open] .arrow:before {content:"−"}
 .note h3 {color:var(--ink);font-size:18px}
 .note p {margin-top:9px}
 .meta {color:var(--accent);margin-bottom:10px;letter-spacing:.045em}
-.meta span {color:var(--muted)}
+.meta span {color:var(--muted);white-space:nowrap}
 .meta span:before {content:" / ";padding-inline:4px}
 .posts .name {font-size:21px}
 footer .wrap {border-top:1px solid var(--rule);padding:30px 0 38px;gap:24px;font-size:14px;color:var(--muted);flex-wrap:wrap}
