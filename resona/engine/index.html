@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audio engine and timing tests | Resona</title>
+  <meta name="description" content="Follow an arrangement edit from musical time to stereo samples, then trace a pair of WAV files through the preset estimator.">
+  <meta name="theme-color" content="#faf9f6">
+  <link rel="canonical" href="https://archan0621.github.io/resona/engine/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Resona">
+  <meta property="og:title" content="Audio engine and timing tests | Resona">
+  <meta property="og:description" content="Follow an arrangement edit from musical time to stereo samples, then trace a pair of WAV files through the preset estimator.">
+  <meta property="og:url" content="https://archan0621.github.io/resona/engine/">
+  <meta property="og:image" content="https://archan0621.github.io/resona/assets/social.png">
+  <meta property="og:image:alt" content="Resona for macOS. Three sections retain their timing after a move.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/mark.svg" alt="" width="34" height="34">Resona</a>
+    <nav aria-label="Guides">
+      <a href="../getting-started/">Get started</a>
+      <a href="../arrangement/">Arrangement</a>
+      <a href="../mastering/">Mastering</a>
+      <a href="../engine/" aria-current="page">Engine</a>
+    </nav>
+    <a href="https://github.com/archan0621/resona">GitHub ↗</a>
+  </div>
+</header>
+<main id="main" class="wrap doc">
+  <p class="eyebrow">Resona / Engine</p>
+  <h1>Inside the engine</h1>
+  <p class="lead">Follow an arrangement edit from musical time to stereo samples, then trace a pair of WAV files through the preset estimator.</p>
+  <div class="docs-body">
+    <aside class="toc" aria-label="On this page">
+        <span>On this page</span>
+        <a href="#source">Find the code</a>
+        <a href="#frames">Three beats, three lengths</a>
+        <a href="#session">Preserve edited MIDI</a>
+        <a href="#comparison">Fit and check a preset</a>
+    </aside>
+    <article>
+      <h2 id="source">Find the code</h2>
+      <p><a href="https://github.com/archan0621/resona/blob/main/App/ResonaApp.swift">ResonaApp</a> hosts four SwiftUI workspaces. <a href="https://github.com/archan0621/resona/blob/main/App/MIDIComposition.swift">MIDIComposition.swift</a> holds the project model and playback and render code. <a href="https://github.com/archan0621/resona/blob/main/App/MasterHandoff.swift">MasterHandoff</a> passes a snapshot of the mix to Auto Master. The C++20 engine uses JUCE for audio processing and libebur128 for loudness measurement.</p>
+      <h2 id="frames">Three beats, three lengths</h2>
+      <p>The <a href="https://github.com/archan0621/resona/blob/main/Tests/SectionRenderTests.swift">section render test</a> starts with three bars of 1/4. Each bar lasts one quarter note. At 44,100 frames per second, one beat lasts <code>44,100 × 60 / BPM</code> frames.</p>
+<dl>
+        <dt>A · 120 BPM</dt><dd>22,050 frames, or 0.5 seconds.</dd>
+        <dt>B · 60 BPM</dt><dd>44,100 frames, or 1 second.</dd>
+        <dt>C · 150 BPM</dt><dd>17,640 frames, or 0.4 seconds.</dd>
+      </dl>
+      <figure><img src="../assets/arrangement.svg" width="1200" height="300" style="height:auto" alt="Before and after moving section A to the end. The total stays at 83,790 frames."><figcaption>Section widths represent elapsed time. <a href="../#example">Step through all four states</a> on the home page.</figcaption></figure>
+      <p>Move A to the end and the total stays at 83,790. Copy B to the end and it grows to 127,890. Remove C and the remaining B, A, B sequence spans 110,250 frames.</p>
+      <p>The <a href="https://github.com/archan0621/resona/blob/main/App/SongSection.swift">section editor</a> builds a new timeline of source slices. It maps meter, tempo, keys, chords and markers before projecting the MIDI tracks and <a href="https://github.com/archan0621/resona/blob/main/App/SectionAudio.swift">audio regions</a>. If it cannot preserve timing, the edit fails before replacing the project.</p>
+      <p>The first cut crosses a fade-in and the second crosses a fade-out. The home page diagram plots the first track’s left-channel peak envelope from the synthetic fixture. The XCTest also includes another track, saves and reopens the final project, then checks both rendered channels against reordered slices of the original. The allowed absolute sample error is <code>0.00001</code>.</p>
+      <h2 id="session">Preserve edited MIDI</h2>
+      <p><a href="https://github.com/archan0621/resona/blob/main/App/SessionArrangement.swift">Session Player</a> generates drum, bass and keyboard notes from timing, style and performance settings. Bass and keys also use chord blocks. Before following a chord change, it regenerates the previous part and checks the notes against the stored take, ignoring fresh IDs.</p>
+<p>If the notes differ, the existing performance survives. After a section move, <a href="https://github.com/archan0621/resona/blob/main/App/SectionLinks.swift">SectionLinks</a> also checks the projected controller events before restoring the link. <a href="https://github.com/archan0621/resona/blob/main/Tests/SessionArrangementTests.swift">Session tests</a> cover manual edits, gaps and meter changes.</p>
+      <h2 id="comparison">Fit and check a preset</h2>
+      <ol>
+        <li><a href="https://github.com/archan0621/resona/blob/main/Engine/Alignment.cpp">Alignment</a> finds a consistent time offset between the two WAVs. <a href="https://github.com/archan0621/resona/blob/main/Engine/Comparison.cpp">Comparison</a> measures the overlapping audio.</li>
+        <li><a href="https://github.com/archan0621/resona/blob/main/Engine/PresetFit.cpp">PresetFit</a> estimates EQ, level-dependent gain, timing and stereo width.</li>
+        <li>The engine renders the original with those settings and measures differences against the reference. The <a href="https://github.com/archan0621/resona/blob/main/App/ComparisonReport.swift">report</a> shows loudness, peak, stereo and frequency-band errors.</li>
+      </ol>
+      <p>For examples of leading silence, resampling, gain changes and unrelated files, see <a href="https://github.com/archan0621/resona/blob/main/Tests/ComparisonTests.swift">ComparisonTests</a>. The ten presets in Auto Master use a separate <a href="https://github.com/archan0621/resona/blob/main/Engine/FactoryMastering.cpp">source analysis and processing path</a>.</p>
+      <a class="next" href="../getting-started/#tests"><span>Run the tests on macOS</span><span aria-hidden="true">→</span></a>
+    </article>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="../">Resona for macOS</a>
+    <a href="https://github.com/archan0621/resona/issues/new">Report an issue</a>
+    <a href="https://github.com/archan0621/resona">Source ↗</a>
+  </div>
+</footer>
+</body>
+</html>

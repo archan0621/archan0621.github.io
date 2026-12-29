@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resona — Native macOS DAW for MIDI and mastering</title>
+  <meta name="description" content="Write MIDI parts, arrange audio and compare ten masters at matched loudness in Resona, a native Mac digital audio workstation built with Swift and C++.">
+  <meta name="theme-color" content="#faf9f6">
+  <link rel="canonical" href="https://archan0621.github.io/resona/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Resona">
+  <meta property="og:title" content="Resona — Native macOS DAW for MIDI and mastering">
+  <meta property="og:description" content="Write MIDI parts, arrange audio and compare ten masters at matched loudness in Resona, a native Mac digital audio workstation built with Swift and C++.">
+  <meta property="og:url" content="https://archan0621.github.io/resona/">
+  <meta property="og:image" content="https://archan0621.github.io/resona/assets/social.png">
+  <meta property="og:image:alt" content="Resona for macOS. Three sections retain their timing after a move.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="./assets/mark.svg" alt="" width="34" height="34">Resona</a>
+    <nav aria-label="Guides">
+      <a href="./getting-started/">Get started</a>
+      <a href="./arrangement/">Arrangement</a>
+      <a href="./mastering/">Mastering</a>
+      <a href="./engine/">Engine</a>
+    </nav>
+    <a href="https://github.com/archan0621/resona">GitHub ↗</a>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="home-title">
+    <div>
+      <p class="eyebrow">macOS 14+ &nbsp; / &nbsp; In development</p>
+      <h1 id="home-title">Resona</h1>
+      <p class="lead">A native Mac DAW for writing MIDI parts, arranging audio and comparing masters at matched loudness.</p>
+      <div class="actions">
+        <a class="button" href="./getting-started/">Build on Mac <span aria-hidden="true">→</span></a>
+        <a href="./mastering/#blind">Try a blind A/B</a>
+      </div>
+    </div>
+    <figure class="chart" id="example" aria-label="Interactive diagram of the section render test">
+      <div class="readout"><span>Section test / 44.1 kHz</span><output aria-live="polite">83,790 frames</output></div>
+      <div class="strips">
+        <div class="slice a" data-section="A" data-frames="22050"><b>A</b><img src="./assets/bed-a.svg" alt=""><span>120<small> BPM</small></span></div>
+        <div class="slice b" data-section="B" data-frames="44100"><b>B</b><img src="./assets/bed-b.svg" alt=""><span>60<small> BPM</small></span></div>
+        <div class="slice c" data-section="C" data-frames="17640"><b>C</b><img src="./assets/bed-c.svg" alt=""><span>150<small> BPM</small></span></div>
+      </div>
+      <div hidden class="options" role="group" aria-label="View a stage in the test">
+        <button type="button" aria-pressed="true">Original</button>
+        <button type="button" aria-pressed="false">Move A</button>
+        <button type="button" aria-pressed="false">Copy B</button>
+        <button type="button" aria-pressed="false">Delete C</button>
+      </div>
+      <figcaption><span data-description aria-live="polite">Three beats at different tempos. Each colored block shows the length of one beat and the fade on the first audio track.</span> <a href="./engine/#frames">How it works</a></figcaption>
+    </figure>
+  </section>
+  <section class="guidebook" aria-labelledby="guides">
+    <h2 id="guides">Guides</h2>
+    <div>
+      <a href="./getting-started/" class="guide">
+        <span class="idx">01</span>
+        <span><span class="name">Build and run Resona</span><span class="summary">Set up Xcode, open a project and export your first WAV.</span></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="./arrangement/" class="guide">
+        <span class="idx">02</span>
+        <span><span class="name">Turn chords into MIDI</span><span class="summary">Add a backing part, edit individual notes and move a whole chorus.</span></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="./mastering/" class="guide">
+        <span class="idx">03</span>
+        <span><span class="name">Compare two masters</span><span class="summary">Listen blind at matched loudness or estimate a preset from two versions of a song.</span></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="./engine/" class="guide">
+        <span class="idx">04</span>
+        <span><span class="name">Follow a section edit</span><span class="summary">See how the engine maps changing tempos to exact audio frames.</span></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+  <section class="workspaces" aria-labelledby="workspace">
+    <h2 id="workspace">Workspaces</h2>
+    <dl>
+      <dt><kbd>⌘1</kbd> MIDI</dt><dd>Record MIDI, edit notes in the piano roll or score, and mix instruments with imported audio.</dd>
+      <dt><kbd>⌘2</kbd> Auto Master</dt><dd>Audition ten sounds, fine-tune the one you like and export a 24-bit WAV.</dd>
+      <dt><kbd>⌘3</kbd> Compare</dt><dd>Measure what changed between the original mix and a mastered version of the same song.</dd>
+      <dt><kbd>⌘4</kbd> Master</dt><dd>Load a saved preset or dial in EQ, dynamics, stereo width and output gain by hand.</dd>
+    </dl>
+  </section>
+</main>
+<script src="./assets/sections.js"></script>
+<footer>
+  <div class="wrap">
+    <a href="./">Resona for macOS</a>
+    <a href="https://github.com/archan0621/resona/issues/new">Report an issue</a>
+    <a href="https://github.com/archan0621/resona">Source ↗</a>
+  </div>
+</footer>
+</body>
+</html>

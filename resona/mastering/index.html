@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WAV mastering and blind A/B comparison | Resona</title>
+  <meta name="description" content="Start with one WAV to audition ten sounds. With a mix and its finished master, you can also measure what changed and save an estimated preset.">
+  <meta name="theme-color" content="#faf9f6">
+  <link rel="canonical" href="https://archan0621.github.io/resona/mastering/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Resona">
+  <meta property="og:title" content="WAV mastering and blind A/B comparison | Resona">
+  <meta property="og:description" content="Start with one WAV to audition ten sounds. With a mix and its finished master, you can also measure what changed and save an estimated preset.">
+  <meta property="og:url" content="https://archan0621.github.io/resona/mastering/">
+  <meta property="og:image" content="https://archan0621.github.io/resona/assets/social.png">
+  <meta property="og:image:alt" content="Resona for macOS. Three sections retain their timing after a move.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/mark.svg" alt="" width="34" height="34">Resona</a>
+    <nav aria-label="Guides">
+      <a href="../getting-started/">Get started</a>
+      <a href="../arrangement/">Arrangement</a>
+      <a href="../mastering/" aria-current="page">Mastering</a>
+      <a href="../engine/">Engine</a>
+    </nav>
+    <a href="https://github.com/archan0621/resona">GitHub ↗</a>
+  </div>
+</header>
+<main id="main" class="wrap doc">
+  <p class="eyebrow">Resona / Mastering</p>
+  <h1>Compare your masters</h1>
+  <p class="lead">Start with one WAV to audition ten sounds. With a mix and its finished master, you can also measure what changed and save an estimated preset.</p>
+  <div class="docs-body">
+    <aside class="toc" aria-label="On this page">
+        <span>On this page</span>
+        <a href="#source">Choose a source</a>
+        <a href="#blind">Listen blind</a>
+        <a href="#level">Check the result</a>
+        <a href="#compare">Estimate a preset from two WAVs</a>
+        <a href="#manual">Reuse a preset</a>
+    </aside>
+    <article>
+      <h2 id="source">Choose a source</h2>
+      <p>Open <strong>Auto Master</strong> with <kbd>⌘2</kbd> and drop in a WAV. From a Resona project, use <strong>MIDI → Export → Send to Auto Master…</strong> to render the full mix or a selection.</p>
+<p>Auto Master accepts mono or stereo WAVs from 8 to 192 kHz, at least half a second long and up to 24 million frames. That is about 9 minutes at 44.1 kHz or 4 minutes at 96 kHz. Use a shorter selection for longer sessions.</p>
+      <h2 id="blind">Listen blind</h2>
+      <ol>
+        <li>Play the same phrase on repeat. Try <strong>Preserve</strong> for dynamics or <strong>Snap</strong> for drum attacks.</li>
+        <li>Choose <strong>Compare → Blind A/B with Original</strong>, or choose <strong>Blind A/B with Preset</strong> and a second sound.</li>
+        <li>Press <kbd>A</kbd> and <kbd>B</kbd> to switch. The app randomizes the order and matches loudness during the blind comparison.</li>
+        <li>Stay on the version you prefer and choose <strong>Reveal</strong>. If you are listening to a preset, it becomes the export choice. If you are listening to the original, the previous export choice stays selected.</li>
+      </ol>
+      <aside>The export button names the master you will save. The loop and listening gain affect monitoring only. Export writes the full rendered master at its own level.</aside>
+      <h2 id="level">Check the result</h2>
+      <p>Adjust intensity, tone, stereo width, target loudness or peak ceiling, then choose <strong>Apply</strong>. You hear the previous render until the new previews are ready.</p>
+<p><strong>LUFS</strong> describes the integrated loudness of the track. <strong>dBTP</strong> describes its true peak. A master can land below the loudness target when reaching it would require more peak reduction than the preset allows.</p>
+      <h2 id="compare">Estimate a preset from two WAVs</h2>
+      <p>Press <kbd>⌘3</kbd> to open <strong>Compare</strong>. Select the original mix and a mastered version of that same performance. Choose <strong>Analyze</strong>. If the timing cannot be aligned reliably, Resona shows only whole-file loudness readings.</p>
+<p>When the files align, inspect the level changes in quiet and loud sections, the frequency balance and the stereo width. <strong>Preset check · This song</strong> compares a fresh render of the original through the estimated preset with the supplied master.</p>
+<p>Look at both the mean and worst band errors. An average can hide a large mismatch in one part of the spectrum. The fit describes this recording and cannot identify the exact processors used by the mastering engineer.</p>
+      <h2 id="manual">Reuse a preset</h2>
+      <p>In <strong>Compare</strong>, choose <strong>Save as Preset…</strong> when an estimate is available. Press <kbd>⌘4</kbd> to open <strong>Master</strong>. Select a source WAV, choose <strong>Load Preset</strong>, review EQ, dynamics and output settings, then choose <strong>Master &amp; Export WAV…</strong>.</p>
+<p>For a useful check, try the preset on a second mix and listen at matched loudness before committing to it. The measured error on the first song cannot predict how it will sound on the next one.</p>
+      <a class="next" href="../engine/#comparison"><span>Explore the comparison engine</span><span aria-hidden="true">→</span></a>
+    </article>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="../">Resona for macOS</a>
+    <a href="https://github.com/archan0621/resona/issues/new">Report an issue</a>
+    <a href="https://github.com/archan0621/resona">Source ↗</a>
+  </div>
+</footer>
+</body>
+</html>

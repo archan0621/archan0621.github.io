@@ -1,0 +1,12 @@
+# Resona
+
+> A native macOS digital audio workstation for MIDI, arrangement, audio mixing and WAV mastering. The project is in development and builds from source with Xcode.
+
+- [Project overview](https://archan0621.github.io/resona/)
+- [Build instructions and XCTest](https://archan0621.github.io/resona/getting-started/)
+- [MIDI, Session Player and arrangement](https://archan0621.github.io/resona/arrangement/)
+- [Blind comparison and preset estimation](https://archan0621.github.io/resona/mastering/)
+- [Audio engine and test fixtures](https://archan0621.github.io/resona/engine/)
+- [Swift and C++ source](https://github.com/archan0621/resona)
+
+The app targets macOS 14 or later. Session Player generates editable MIDI using musical rules. Compare estimates a preset from an original mix and a master of the same performance. Auto Master renders ten preset choices for level-matched listening.

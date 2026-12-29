@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MIDI recording, Session Player and arrangement | Resona</title>
+  <meta name="description" content="Preview a backing part, keep it as editable MIDI, then move an entire section with its audio and tempo changes.">
+  <meta name="theme-color" content="#faf9f6">
+  <link rel="canonical" href="https://archan0621.github.io/resona/arrangement/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Resona">
+  <meta property="og:title" content="MIDI recording, Session Player and arrangement | Resona">
+  <meta property="og:description" content="Preview a backing part, keep it as editable MIDI, then move an entire section with its audio and tempo changes.">
+  <meta property="og:url" content="https://archan0621.github.io/resona/arrangement/">
+  <meta property="og:image" content="https://archan0621.github.io/resona/assets/social.png">
+  <meta property="og:image:alt" content="Resona for macOS. Three sections retain their timing after a move.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/mark.svg" alt="" width="34" height="34">Resona</a>
+    <nav aria-label="Guides">
+      <a href="../getting-started/">Get started</a>
+      <a href="../arrangement/" aria-current="page">Arrangement</a>
+      <a href="../mastering/">Mastering</a>
+      <a href="../engine/">Engine</a>
+    </nav>
+    <a href="https://github.com/archan0621/resona">GitHub ↗</a>
+  </div>
+</header>
+<main id="main" class="wrap doc">
+  <p class="eyebrow">Resona / Arrangement</p>
+  <h1>From chords to a full arrangement</h1>
+  <p class="lead">Preview a backing part, keep it as editable MIDI, then move an entire section with its audio and tempo changes.</p>
+  <div class="docs-body">
+    <aside class="toc" aria-label="On this page">
+        <span>On this page</span>
+        <a href="#input">Start in MIDI</a>
+        <a href="#session">Add a session part</a>
+        <a href="#sections">Move a chorus</a>
+        <a href="#mix">Mix and export</a>
+    </aside>
+    <article>
+      <h2 id="input">Start in MIDI</h2>
+      <p>Press <kbd>⌘1</kbd>. Open <strong>Find Command</strong> with <kbd>⇧⌘P</kbd> to find any command named below. For an existing file, use <strong>Import MIDI</strong> or <strong>Import Audio Files</strong>. Import a recorded WAV for vocals or guitar.</p>
+<p>For live MIDI, open <strong>Musical Typing</strong> with <kbd>⌘K</kbd>. Play on the onscreen keyboard or choose a connected MIDI input. Press <kbd>R</kbd> to record on the selected track. If you played before pressing Record, try <strong>Flashback Capture</strong> with <kbd>⇧R</kbd> while the recent take is available.</p>
+      <h2 id="session">Add a session part</h2>
+      <ol>
+        <li>Go to the beginning of a blank project. Run <strong>Show Session Player</strong>. Choose <strong>Drummer</strong> and a four-bar length. Drums can play without chords.</li>
+        <li>Choose a style, then move the pad to adjust intensity and complexity. Try <strong>Preview</strong> and change the swing or fills. Toggle <strong>With Project</strong> to hear the part in context.</li>
+        <li>Choose <strong>Add MIDI Track</strong>. Run <strong>Show Piano Roll</strong> to edit notes, or <strong>Show Step Sequencer</strong> to edit drum hits on a grid.</li>
+        <li>For bass or keys, show the <strong>Chord Track</strong>. Double-click the lane, enter your chord symbols separated by spaces and choose <strong>Apply</strong>. Preview <strong>Bass Player</strong> or <strong>Keyboard Player</strong> over those chords.</li>
+      </ol>
+      <p>Changing chords updates linked, unedited bass and keyboard takes. If the old settings no longer reproduce a take, Resona keeps the existing notes. Add a new MIDI track if you want another version.</p>
+      <h2 id="sections">Move a chorus</h2>
+      <p>Run <strong>Toggle Arrangement Track</strong> to show the lane. Use <strong>Add Arrangement Section</strong> to mark each part of the song. Double-click a label to rename it and drag its right edge to adjust its length.</p>
+<dl>
+        <dt>Drag</dt><dd>Move a section to another section boundary.</dd>
+        <dt>Option-drag</dt><dd>Copy it and keep the original in place.</dd>
+        <dt>Shift-click</dt><dd>Cycle the section to check the edit.</dd>
+      </dl>
+      <aside>To remove only the label, choose <strong>Remove Section Only</strong>. <strong>Delete Section and Contents</strong> also removes the music inside those bars.</aside>
+      <p><a href="../#example">Try the section diagram</a> to see the timing of a move, a copy and a deletion.</p>
+      <h2 id="mix">Mix and export</h2>
+      <p>Open <strong>Toggle Mixer</strong> to set levels and pan. Add EQ, delay, reverb or a compatible stereo Audio Unit effect. For external instrument sounds, use <strong>Instrument Library → Import Sound Bank…</strong> and select a SoundFont or DLS file.</p>
+<p>Use <strong>Export → Send to Auto Master…</strong> for the audible mix. To keep tracks separate, use <strong>Tracks as Separate WAV Files…</strong> or <strong>Tracks as Separate MIDI Files…</strong>. Each checked WAV track renders in isolation with its channel settings, ignoring mute and solo.</p>
+<p>For notation, select the instrument, run <strong>Show Score</strong> and use <strong>Export → Score</strong> for PDF or MusicXML.</p>
+      <a class="next" href="../mastering/"><span>Compare masters at matched loudness</span><span aria-hidden="true">→</span></a>
+    </article>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="../">Resona for macOS</a>
+    <a href="https://github.com/archan0621/resona/issues/new">Report an issue</a>
+    <a href="https://github.com/archan0621/resona">Source ↗</a>
+  </div>
+</footer>
+</body>
+</html>

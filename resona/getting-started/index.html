@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build Resona from source on macOS | Resona</title>
+  <meta name="description" content="Run Resona from Xcode, then use a short WAV you know well to try your first master.">
+  <meta name="theme-color" content="#faf9f6">
+  <link rel="canonical" href="https://archan0621.github.io/resona/getting-started/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Resona">
+  <meta property="og:title" content="Build Resona from source on macOS | Resona">
+  <meta property="og:description" content="Run Resona from Xcode, then use a short WAV you know well to try your first master.">
+  <meta property="og:url" content="https://archan0621.github.io/resona/getting-started/">
+  <meta property="og:image" content="https://archan0621.github.io/resona/assets/social.png">
+  <meta property="og:image:alt" content="Resona for macOS. Three sections retain their timing after a move.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/mark.svg" alt="" width="34" height="34">Resona</a>
+    <nav aria-label="Guides">
+      <a href="../getting-started/" aria-current="page">Get started</a>
+      <a href="../arrangement/">Arrangement</a>
+      <a href="../mastering/">Mastering</a>
+      <a href="../engine/">Engine</a>
+    </nav>
+    <a href="https://github.com/archan0621/resona">GitHub ↗</a>
+  </div>
+</header>
+<main id="main" class="wrap doc">
+  <p class="eyebrow">Resona / Get started</p>
+  <h1>Build on a Mac</h1>
+  <p class="lead">Run Resona from Xcode, then use a short WAV you know well to try your first master.</p>
+  <div class="docs-body">
+    <aside class="toc" aria-label="On this page">
+        <span>On this page</span>
+        <a href="#requirements">What you need</a>
+        <a href="#build">Open the project</a>
+        <a href="#first-wav">Export your first WAV</a>
+        <a href="#save">Save a portable project</a>
+        <a href="#tests">Run the tests</a>
+    </aside>
+    <article>
+      <h2 id="requirements">What you need</h2>
+      <p>Resona is a development build distributed as source. The app targets macOS 14 or later. For building, use a Mac with Git and a recent full installation of Xcode with Swift 6 and the macOS 27 SDK. Older SDKs may be missing the Audio Unit APIs used by the mixer.</p>
+<p>Open Xcode once to finish installing its components. You will need an internet connection for the first checkout and dependency download.</p>
+      <h2 id="build">Open the project</h2>
+      <pre><code>git clone https://github.com/archan0621/resona.git
+cd resona
+./Scripts/bootstrap.sh
+open Resona.xcodeproj</code></pre>
+<p>The <a href="https://github.com/archan0621/resona/blob/main/Scripts/bootstrap.sh">bootstrap script</a> downloads JUCE 9.0.6 and libebur128 1.2.6 to <code>Vendor/</code>. It checks the commit of each dependency before the build.</p>
+<p>In Xcode, select the <strong>Resona</strong> scheme and <strong>My Mac</strong>. Press <kbd>⌘R</kbd> to build and run. The window opens in the MIDI workspace.</p>
+<aside>If the bootstrap script reports an unexpected revision, check for local changes in the indicated dependency before moving it aside. Run the script again to fetch the pinned revision.</aside>
+      <h2 id="first-wav">Export your first WAV</h2>
+      <ol>
+        <li>Press <kbd>⌘2</kbd> to switch to <strong>Auto Master</strong>. Drop a short mono or stereo WAV into the window.</li>
+        <li>Wait for the previews, then choose <strong>Preserve</strong>. Play a section with both quiet and loud notes.</li>
+        <li>Keep <strong>Match loudness</strong> on. Press <kbd>A</kbd> for the original and <kbd>B</kbd> for the selected master.</li>
+        <li>Check the name on the export button. Choose <strong>Export Preserve…</strong> and save the 24-bit WAV under a new name.</li>
+      </ol>
+      <p>If you want to start with a blank project, <a href="../arrangement/#session">create a drum part</a> without an external keyboard.</p>
+      <h2 id="save">Save a portable project</h2>
+      <p>Back in <strong>MIDI</strong>, press <kbd>⌘S</kbd> to save a <code>.resona</code> project. A normal save references audio and sound banks on disk. To move your work, open <strong>Find Command</strong> with <kbd>⇧⌘P</kbd>, run <strong>Collect Project and Media</strong>, then move the complete folder.</p>
+<p>Use <strong>Open Collected Project</strong> on the destination Mac. If anything is offline, run <strong>Project Health</strong> to locate missing media or bypass missing effects. Install compatible Audio Units separately.</p>
+      <h2 id="tests">Run the tests</h2>
+      <p>From the repository root, run the shared scheme on your Mac.</p>
+<pre><code>xcodebuild test -project Resona.xcodeproj \
+  -scheme Resona -destination 'platform=macOS'</code></pre>
+<p>For a smaller example, open <a href="https://github.com/archan0621/resona/blob/main/Tests/SectionRenderTests.swift">SectionRenderTests</a> in Xcode and run the test beside its declaration. The <a href="../engine/#frames">engine notes</a> explain its expected output.</p>
+      <a class="next" href="../arrangement/"><span>Arrange your first part</span><span aria-hidden="true">→</span></a>
+    </article>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="../">Resona for macOS</a>
+    <a href="https://github.com/archan0621/resona/issues/new">Report an issue</a>
+    <a href="https://github.com/archan0621/resona">Source ↗</a>
+  </div>
+</footer>
+</body>
+</html>
